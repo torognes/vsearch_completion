@@ -111,14 +111,15 @@ sudo cp completions/vsearch.fish /usr/share/fish/vendor_completions.d/
 
 ## What you get
 
-- All 46 action commands suggested as top-level options
+- All 48 commands (46 action commands + `--help` / `--version`)
+  suggested as top-level completions
 - Context-aware option suggestions: once a command is on the line,
   only the options that command accepts are offered (per the C++
   parser's `valid_options` table)
 - Enum values completed where applicable (`--qmask`, `--dbmask`,
   `--strand`)
 - Filename arguments filtered by extension where applicable
-  (FASTA/FASTQ inputs, including `.gz`/`.bz2`; UDB; SFF)
+  (FASTA / FASTQ inputs, including `.gz` / `.bz2`; UDB; SFF)
 - Hidden / deprecated options (e.g. `--fulldp`, `--pattern`,
   `--band`, ...) are accepted by the parser but never suggested
 
@@ -126,19 +127,22 @@ sudo cp completions/vsearch.fish /usr/share/fish/vendor_completions.d/
 
 ```sh
 make           # rebuild all three
-make bash      # rebuild just bash
-make check     # syntax-check each generated script
+make bash      # rebuild just bash (or zsh / fish)
+make check     # syntax-check each generated script with its shell
 make clean
 ```
 
 Requires Python 3 with `PyYAML`.
+
+See `CLAUDE.md` for the workflow when modifying the spec or generators.
 
 ## Status
 
 - [x] Spec drafted from `vsearch --help`
 - [x] Undocumented options added from the C++ `long_options` table
 - [x] `command_options` mapping populated from the C++ `valid_options`
-      table (46 commands, 1700 entries)
-- [x] bash generator
-- [x] zsh generator
-- [x] fish generator
+      table (48 commands, 1706 entries)
+- [x] bash generator (verified interactively)
+- [x] zsh generator (verified interactively)
+- [x] fish generator (verified via `complete -C`; interactive
+      verification on a real install pending)
