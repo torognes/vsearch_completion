@@ -14,6 +14,9 @@
 #   - `command_options:` maps each command to the list of additional options
 #     that are valid when that command is active. Populated from the C++
 #     argument-parsing source.
+#   - `hidden: true` on an option means it is accepted by vsearch but should
+#     NOT be suggested by completion (deprecated / ignored / experimental).
+#     Generators must skip these when emitting suggestions.
 
 # ---------------------------------------------------------------------------
 # Reusable enum value lists
@@ -40,6 +43,9 @@ file_types:
     extensions: [sff]
   udb:
     extensions: [udb]
+  text:
+    # plain-text input files (e.g. lists of labels, one per line)
+    extensions: [txt, tsv, csv, list, lst]
 
 # ---------------------------------------------------------------------------
 # List of command (action) options. Order is the order shown in --help.
@@ -96,6 +102,10 @@ commands:
   - --shuffle
   - --sortbylength
   - --sortbysize
+  # Get sequences by labels / subsequence extraction
+  - --fastx_getseq
+  - --fastx_getseqs
+  - --fastx_getsubseq
   # Subsampling
   - --fastx_subsample
   # Taxonomic classification
@@ -306,6 +316,18 @@ options:
     command: true
     arg: { type: file, ftype: fasta }
     desc: "abundance sort sequences in given FASTA file"
+  - name: --fastx_getseq
+    command: true
+    arg: { type: file, ftype: fastx }
+    desc: "extract a sequence matching a label from FASTA/FASTQ file"
+  - name: --fastx_getseqs
+    command: true
+    arg: { type: file, ftype: fastx }
+    desc: "extract sequences matching labels from FASTA/FASTQ file"
+  - name: --fastx_getsubseq
+    command: true
+    arg: { type: file, ftype: fastx }
+    desc: "extract a subsequence from FASTA/FASTQ file"
   - name: --fastx_subsample
     command: true
     arg: { type: file, ftype: fastx }
@@ -390,7 +412,8 @@ options:
   # -------------------- Parameters: clustering --------------------
   - name: --cons_truncate
     arg: { type: flag }
-    desc: "do not ignore terminal gaps in MSA for consensus"
+    hidden: true
+    desc: "ignored / deprecated"
   - name: --id
     arg: { type: real }
     desc: "reject if identity lower; accepted values 0-1.0"
@@ -532,7 +555,8 @@ options:
   # -------------------- Parameters: searching --------------------
   - name: --fulldp
     arg: { type: flag }
-    desc: "full dynamic programming alignment (always on)"
+    hidden: true
+    desc: "ignored (full dynamic programming alignment is always on)"
   - name: --gapext
     arg: { type: string }
     desc: "penalties for gap extension (2I/1E)"
@@ -616,7 +640,8 @@ options:
     desc: "consider aligning with N's as mismatches"
   - name: --pattern
     arg: { type: string }
-    desc: "option is ignored"
+    hidden: true
+    desc: "ignored"
   - name: --query_cov
     arg: { type: real }
     desc: "reject if fraction of query seq. aligned lower"
@@ -625,7 +650,8 @@ options:
     desc: "reject if terminal gaps at alignment right end"
   - name: --slots
     arg: { type: int }
-    desc: "option is ignored"
+    hidden: true
+    desc: "ignored"
   - name: --target_cov
     arg: { type: real }
     desc: "reject if fraction of target seq. aligned lower"
@@ -891,6 +917,79 @@ options:
   - name: --userout
     arg: { type: outfile }
     desc: "filename for user-defined tab-separated output"
+
+  # -------------------- Parameters: fastx_getseq(s) / getsubseq --------------------
+  - name: --label
+    arg: { type: string }
+    desc: "label to match (fastx_getseq)"
+  - name: --labels
+    arg: { type: file, ftype: text }
+    desc: "file with one label per line (fastx_getseqs)"
+  - name: --label_field
+    arg: { type: string }
+    desc: "header field name to match against (fastx_getseqs)"
+  - name: --label_word
+    arg: { type: string }
+    desc: "single word to match in label (fastx_getseqs)"
+  - name: --label_words
+    arg: { type: file, ftype: text }
+    desc: "file with one word per line to match in labels (fastx_getseqs)"
+  - name: --label_substr_match
+    arg: { type: flag }
+    desc: "allow substring (not just exact) matching of labels"
+  - name: --subseq_start
+    arg: { type: int }
+    desc: "start position of subsequence to extract (1-based)"
+  - name: --subseq_end
+    arg: { type: int }
+    desc: "end position of subsequence to extract (1-based, inclusive)"
+
+  # -------------------- Output: search query/target segments --------------------
+  - name: --qsegout
+    arg: { type: outfile }
+    desc: "FASTA filename for aligned query segments"
+  - name: --tsegout
+    arg: { type: outfile }
+    desc: "FASTA filename for aligned target segments"
+  - name: --notmatchedfq
+    arg: { type: outfile }
+    desc: "FASTQ filename for non-matching / undetermined sequences"
+
+  # -------------------- Output: misc flags --------------------
+  - name: --centroid_sizeout
+    arg: { type: flag }
+    desc: "include abundance information in centroid output"
+  - name: --fastq_qout_max
+    arg: { type: flag }
+    desc: "use maximum FASTQ quality value for merged output base"
+  - name: --lengthout
+    arg: { type: flag }
+    desc: "write sequence length annotation to output labels"
+  - name: --xlength
+    arg: { type: flag }
+    desc: "strip sequence length annotation from output labels"
+  - name: --sample
+    arg: { type: string }
+    desc: "sample identifier added to output labels"
+
+  # -------------------- Hidden / ignored alignment parameters --------------------
+  # These are accepted by vsearch but completion does not suggest them.
+  - name: --band
+    arg: { type: int }
+    hidden: true
+    desc: "ignored (alignment band width)"
+  - name: --hspw
+    arg: { type: int }
+    hidden: true
+    desc: "ignored (high-scoring pair width)"
+  - name: --minhsp
+    arg: { type: int }
+    hidden: true
+    desc: "ignored (minimum HSP)"
+  - name: --xdrop_nw
+    arg: { type: int }
+    hidden: true
+    desc: "ignored (x-drop for Needleman-Wunsch alignment)"
 
 # ---------------------------------------------------------------------------
 # command_options
