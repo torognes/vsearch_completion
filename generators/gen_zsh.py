@@ -121,14 +121,12 @@ def main() -> None:
         out.extend(emit_block(command, specs))
         out.append("            ;;")
 
-    # No command yet: all commands + general options + help/version
+    # No command yet: commands + --help / --version only. Cross-cutting
+    # options like --log / --quiet are not "commands" and are surfaced
+    # once an action flag is on the line (via command_options).
     pre: list[spec_mod.Option] = []
     seen: set[str] = set()
-    for name in (
-        ["--help", "--version"]
-        + [o.name for o in s.general_options()]
-        + s.commands
-    ):
+    for name in ["--help", "--version"] + s.commands:
         if name in seen:
             continue
         seen.add(name)

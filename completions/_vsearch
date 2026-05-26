@@ -1862,8 +1862,6 @@ _vsearch() {
             '-h[display help information]' \
             '--version[display version information]' \
             '-v[display version information]' \
-            '--log[write messages, timing and memory info to file]:file:_files' \
-            '--quiet[output just warnings and fatal errors to stderr]' \
             '--chimeras_denovo[detect chimeras de novo in long exact sequences]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \
             '--uchime_denovo[detect chimeras de novo]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \
             '--uchime2_denovo[detect chimeras de novo in denoised amplicons]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \

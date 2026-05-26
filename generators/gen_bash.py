@@ -149,12 +149,13 @@ def main() -> None:
         out.append(f"            {command})")
         out.append(f'                opts="{" ".join(visible_set)}";;')
 
-    # No command yet: show all commands + always-valid generals + help/version
+    # No command yet: show commands + --help / --version only.
+    # Cross-cutting options like --log / --quiet are not "commands" and
+    # are surfaced once an action flag has been chosen (via that command's
+    # entry in command_options below).
     pre_opts = sorted(set(
         s.commands
-        + [o.name for o in s.general_options()]
-        + ["--help", "--version"]
-        + [sh for sh in ["-h", "-v"]]
+        + ["--help", "--version", "-h", "-v"]
     ))
     out.append("            *)")
     out.append(f'                opts="{" ".join(pre_opts)}";;')

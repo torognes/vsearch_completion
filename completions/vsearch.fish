@@ -36,8 +36,6 @@ end
 # ---------------------------------------------------------------------------
 complete -c vsearch -n '__vsearch_no_command' -l help -s h -f -d 'display help information'
 complete -c vsearch -n '__vsearch_no_command' -l version -s v -f -d 'display version information'
-complete -c vsearch -n '__vsearch_no_command' -l log -rF -d 'write messages, timing and memory info to file'
-complete -c vsearch -n '__vsearch_no_command' -l quiet -f -d 'output just warnings and fatal errors to stderr'
 
 # Command (action) flags
 complete -c vsearch -n '__vsearch_no_command' -l chimeras_denovo -rfa '(__fish_complete_suffix .fasta .fa .fna .ffn .fasta.gz .fa.gz .fna.gz .ffn.gz .fasta.bz2 .fa.bz2 .fna.bz2 .ffn.bz2)' -d 'detect chimeras de novo in long exact sequences'

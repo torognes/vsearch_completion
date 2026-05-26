@@ -178,7 +178,7 @@ _vsearch() {
             --udbstats)
                 opts="--log --no_progress --quiet --threads";;
             *)
-                opts="--allpairs_global --chimeras_denovo --cluster_fast --cluster_size --cluster_smallmem --cluster_unoise --cut --derep_fulllength --derep_id --derep_prefix --derep_smallmem --fasta2fastq --fastq_chars --fastq_convert --fastq_eestats --fastq_eestats2 --fastq_filter --fastq_join --fastq_mergepairs --fastq_stats --fastx_filter --fastx_getseq --fastx_getseqs --fastx_getsubseq --fastx_mask --fastx_revcomp --fastx_subsample --fastx_uniques --help --log --makeudb_usearch --maskfasta --orient --quiet --rereplicate --search_exact --sff_convert --shuffle --sintax --sortbylength --sortbysize --uchime2_denovo --uchime3_denovo --uchime_denovo --uchime_ref --udb2fasta --udbinfo --udbstats --usearch_global --version -h -v";;
+                opts="--allpairs_global --chimeras_denovo --cluster_fast --cluster_size --cluster_smallmem --cluster_unoise --cut --derep_fulllength --derep_id --derep_prefix --derep_smallmem --fasta2fastq --fastq_chars --fastq_convert --fastq_eestats --fastq_eestats2 --fastq_filter --fastq_join --fastq_mergepairs --fastq_stats --fastx_filter --fastx_getseq --fastx_getseqs --fastx_getsubseq --fastx_mask --fastx_revcomp --fastx_subsample --fastx_uniques --help --makeudb_usearch --maskfasta --orient --rereplicate --search_exact --sff_convert --shuffle --sintax --sortbylength --sortbysize --uchime2_denovo --uchime3_denovo --uchime_denovo --uchime_ref --udb2fasta --udbinfo --udbstats --usearch_global --version -h -v";;
         esac
         COMPREPLY=( $(compgen -W "$opts" -- "$cur") )
     fi
