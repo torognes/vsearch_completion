@@ -484,10 +484,10 @@ options:
     desc: "mask by replacing with N instead of lower case"
   - name: --max_unmasked_pct
     arg: { type: real }
-    desc: "max unmasked %% of sequences to keep (100.0)"
+    desc: "max unmasked % of sequences to keep (100.0)"
   - name: --min_unmasked_pct
     arg: { type: real }
-    desc: "min unmasked %% of sequences to keep (0.0)"
+    desc: "min unmasked % of sequences to keep (0.0)"
   - name: --dbmask
     arg: { type: enum, values: mask_method }
     desc: "mask db sequences (none, dust, soft; default dust)"
