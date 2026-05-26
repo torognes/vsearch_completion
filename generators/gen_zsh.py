@@ -121,16 +121,11 @@ def main() -> None:
         out.extend(emit_block(command, specs))
         out.append("            ;;")
 
-    # No command yet: commands + --help / --version only. Cross-cutting
-    # options like --log / --quiet are not "commands" and are surfaced
-    # once an action flag is on the line (via command_options).
-    pre: list[spec_mod.Option] = []
-    seen: set[str] = set()
-    for name in ["--help", "--version"] + s.commands:
-        if name in seen:
-            continue
-        seen.add(name)
-        pre.append(by_name[name])
+    # No command yet: all action commands (--help / --version included
+    # as commands, since vsearch treats them as such). Cross-cutting
+    # options like --log / --quiet are surfaced once an action flag is on
+    # the line (via command_options).
+    pre: list[spec_mod.Option] = [by_name[c] for c in s.commands]
     pre_specs: list[str] = []
     for o in pre:
         pre_specs.extend(format_option(s, o))

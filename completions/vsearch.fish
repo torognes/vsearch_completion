@@ -10,7 +10,7 @@
 # ---------------------------------------------------------------------------
 
 function __vsearch_current_command --description 'Echo the action flag on the line, if any'
-    set -l cmds --chimeras_denovo --uchime_denovo --uchime2_denovo --uchime3_denovo --uchime_ref --cluster_fast --cluster_size --cluster_smallmem --cluster_unoise --sff_convert --derep_fulllength --derep_id --derep_prefix --derep_smallmem --fastx_uniques --rereplicate --fasta2fastq --fastq_convert --fastq_chars --fastq_stats --fastq_eestats --fastq_eestats2 --fastx_mask --maskfasta --orient --fastq_join --fastq_mergepairs --allpairs_global --cut --fastx_revcomp --search_exact --usearch_global --shuffle --sortbylength --sortbysize --fastx_getseq --fastx_getseqs --fastx_getsubseq --fastx_subsample --sintax --fastx_filter --fastq_filter --makeudb_usearch --udb2fasta --udbinfo --udbstats
+    set -l cmds --chimeras_denovo --uchime_denovo --uchime2_denovo --uchime3_denovo --uchime_ref --cluster_fast --cluster_size --cluster_smallmem --cluster_unoise --sff_convert --derep_fulllength --derep_id --derep_prefix --derep_smallmem --fastx_uniques --rereplicate --fasta2fastq --fastq_convert --fastq_chars --fastq_stats --fastq_eestats --fastq_eestats2 --fastx_mask --maskfasta --orient --fastq_join --fastq_mergepairs --allpairs_global --cut --fastx_revcomp --search_exact --usearch_global --shuffle --sortbylength --sortbysize --fastx_getseq --fastx_getseqs --fastx_getsubseq --fastx_subsample --sintax --fastx_filter --fastq_filter --makeudb_usearch --udb2fasta --udbinfo --udbstats --help --version
     for word in (commandline -opc)
         if contains -- $word $cmds
             echo $word
@@ -34,9 +34,6 @@ end
 # ---------------------------------------------------------------------------
 # Pre-command suggestions (no command flag on the line yet)
 # ---------------------------------------------------------------------------
-complete -c vsearch -n '__vsearch_no_command' -l help -s h -f -d 'display help information'
-complete -c vsearch -n '__vsearch_no_command' -l version -s v -f -d 'display version information'
-
 # Command (action) flags
 complete -c vsearch -n '__vsearch_no_command' -l chimeras_denovo -rfa '(__fish_complete_suffix .fasta .fa .fna .ffn .fasta.gz .fa.gz .fna.gz .ffn.gz .fasta.bz2 .fa.bz2 .fna.bz2 .ffn.bz2)' -d 'detect chimeras de novo in long exact sequences'
 complete -c vsearch -n '__vsearch_no_command' -l uchime_denovo -rfa '(__fish_complete_suffix .fasta .fa .fna .ffn .fasta.gz .fa.gz .fna.gz .ffn.gz .fasta.bz2 .fa.bz2 .fna.bz2 .ffn.bz2)' -d 'detect chimeras de novo'
@@ -84,6 +81,8 @@ complete -c vsearch -n '__vsearch_no_command' -l makeudb_usearch -rfa '(__fish_c
 complete -c vsearch -n '__vsearch_no_command' -l udb2fasta -rfa '(__fish_complete_suffix .udb)' -d 'output FASTA file from given UDB file'
 complete -c vsearch -n '__vsearch_no_command' -l udbinfo -rfa '(__fish_complete_suffix .udb)' -d 'show information about UDB file'
 complete -c vsearch -n '__vsearch_no_command' -l udbstats -rfa '(__fish_complete_suffix .udb)' -d 'report statistics about indexed words in UDB file'
+complete -c vsearch -n '__vsearch_no_command' -l help -s h -f -d 'display help information'
+complete -c vsearch -n '__vsearch_no_command' -l version -s v -f -d 'display version information'
 
 # ---------------------------------------------------------------------------
 # Per-command options
@@ -1880,3 +1879,15 @@ complete -c vsearch -n '__vsearch_command_is --udbstats' -l log -rF -d 'write me
 complete -c vsearch -n '__vsearch_command_is --udbstats' -l no_progress -f -d 'do not show progress indicator'
 complete -c vsearch -n '__vsearch_command_is --udbstats' -l quiet -f -d 'output just warnings and fatal errors to stderr'
 complete -c vsearch -n '__vsearch_command_is --udbstats' -l threads -x -d 'number of threads to use, zero for all cores (0)'
+
+# --- --help ---
+complete -c vsearch -n '__vsearch_command_is --help' -l help -s h -f -d 'display help information'
+complete -c vsearch -n '__vsearch_command_is --help' -l log -rF -d 'write messages, timing and memory info to file'
+complete -c vsearch -n '__vsearch_command_is --help' -l quiet -f -d 'output just warnings and fatal errors to stderr'
+complete -c vsearch -n '__vsearch_command_is --help' -l threads -x -d 'number of threads to use, zero for all cores (0)'
+
+# --- --version ---
+complete -c vsearch -n '__vsearch_command_is --version' -l version -s v -f -d 'display version information'
+complete -c vsearch -n '__vsearch_command_is --version' -l log -rF -d 'write messages, timing and memory info to file'
+complete -c vsearch -n '__vsearch_command_is --version' -l quiet -f -d 'output just warnings and fatal errors to stderr'
+complete -c vsearch -n '__vsearch_command_is --version' -l threads -x -d 'number of threads to use, zero for all cores (0)'

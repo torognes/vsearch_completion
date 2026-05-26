@@ -12,7 +12,7 @@ _vsearch() {
     # Walk the command line for an action flag
     for w in "${words[@]:1:$CURRENT-1}"; do
         case "$w" in
-            --chimeras_denovo|--uchime_denovo|--uchime2_denovo|--uchime3_denovo|--uchime_ref|--cluster_fast|--cluster_size|--cluster_smallmem|--cluster_unoise|--sff_convert|--derep_fulllength|--derep_id|--derep_prefix|--derep_smallmem|--fastx_uniques|--rereplicate|--fasta2fastq|--fastq_convert|--fastq_chars|--fastq_stats|--fastq_eestats|--fastq_eestats2|--fastx_mask|--maskfasta|--orient|--fastq_join|--fastq_mergepairs|--allpairs_global|--cut|--fastx_revcomp|--search_exact|--usearch_global|--shuffle|--sortbylength|--sortbysize|--fastx_getseq|--fastx_getseqs|--fastx_getsubseq|--fastx_subsample|--sintax|--fastx_filter|--fastq_filter|--makeudb_usearch|--udb2fasta|--udbinfo|--udbstats)
+            --chimeras_denovo|--uchime_denovo|--uchime2_denovo|--uchime3_denovo|--uchime_ref|--cluster_fast|--cluster_size|--cluster_smallmem|--cluster_unoise|--sff_convert|--derep_fulllength|--derep_id|--derep_prefix|--derep_smallmem|--fastx_uniques|--rereplicate|--fasta2fastq|--fastq_convert|--fastq_chars|--fastq_stats|--fastq_eestats|--fastq_eestats2|--fastx_mask|--maskfasta|--orient|--fastq_join|--fastq_mergepairs|--allpairs_global|--cut|--fastx_revcomp|--search_exact|--usearch_global|--shuffle|--sortbylength|--sortbysize|--fastx_getseq|--fastx_getseqs|--fastx_getsubseq|--fastx_subsample|--sintax|--fastx_filter|--fastq_filter|--makeudb_usearch|--udb2fasta|--udbinfo|--udbstats|--help|--version)
                 cmd="$w"; break ;;
         esac
     done
@@ -1856,12 +1856,24 @@ _vsearch() {
             '--quiet[output just warnings and fatal errors to stderr]' \
             '--threads[number of threads to use, zero for all cores (0)]:n:'
             ;;
-        *)
+        --help)
         _arguments -s \
             '--help[display help information]' \
             '-h[display help information]' \
+            '--log[write messages, timing and memory info to file]:file:_files' \
+            '--quiet[output just warnings and fatal errors to stderr]' \
+            '--threads[number of threads to use, zero for all cores (0)]:n:'
+            ;;
+        --version)
+        _arguments -s \
             '--version[display version information]' \
             '-v[display version information]' \
+            '--log[write messages, timing and memory info to file]:file:_files' \
+            '--quiet[output just warnings and fatal errors to stderr]' \
+            '--threads[number of threads to use, zero for all cores (0)]:n:'
+            ;;
+        *)
+        _arguments -s \
             '--chimeras_denovo[detect chimeras de novo in long exact sequences]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \
             '--uchime_denovo[detect chimeras de novo]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \
             '--uchime2_denovo[detect chimeras de novo in denoised amplicons]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \
@@ -1907,7 +1919,11 @@ _vsearch() {
             '--makeudb_usearch[make UDB file from given FASTA file]:file:_files -g '\''*.(fasta|fa|fna|ffn|fasta.gz|fa.gz|fna.gz|ffn.gz|fasta.bz2|fa.bz2|fna.bz2|ffn.bz2)'\''' \
             '--udb2fasta[output FASTA file from given UDB file]:file:_files -g '\''*.(udb)'\''' \
             '--udbinfo[show information about UDB file]:file:_files -g '\''*.(udb)'\''' \
-            '--udbstats[report statistics about indexed words in UDB file]:file:_files -g '\''*.(udb)'\'''
+            '--udbstats[report statistics about indexed words in UDB file]:file:_files -g '\''*.(udb)'\''' \
+            '--help[display help information]' \
+            '-h[display help information]' \
+            '--version[display version information]' \
+            '-v[display version information]'
             ;;
     esac
 }

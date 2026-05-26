@@ -116,6 +116,9 @@ commands:
   - --udb2fasta
   - --udbinfo
   - --udbstats
+  # Help / version (also action commands — print info and exit)
+  - --help
+  - --version
 
 # ---------------------------------------------------------------------------
 # Options
@@ -156,6 +159,7 @@ options:
     desc: "decompress input with gzip (required if pipe)"
   - name: --help
     short: -h
+    command: true
     arg: { type: flag }
     desc: "display help information"
   - name: --log
@@ -181,6 +185,7 @@ options:
     desc: "number of threads to use, zero for all cores (0)"
   - name: --version
     short: -v
+    command: true
     arg: { type: flag }
     desc: "display version information"
 
@@ -2670,6 +2675,14 @@ command_options:
   --udbstats:
     - --log
     - --no_progress
+    - --quiet
+    - --threads
+  --help:
+    - --log
+    - --quiet
+    - --threads
+  --version:
+    - --log
     - --quiet
     - --threads
   --usearch_global:

@@ -151,14 +151,15 @@ def main() -> None:
         out.append(f"        {command})")
         out.append(f'            opts="{" ".join(visible_set)}";;')
 
-    # No command yet: show commands + --help / --version only.
-    # Cross-cutting options like --log / --quiet are not "commands" and
-    # are surfaced once an action flag has been chosen (via that command's
-    # entry in command_options below).
-    pre_opts = sorted(set(
-        s.commands
-        + ["--help", "--version", "-h", "-v"]
-    ))
+    # No command yet: show all action commands (including --help / --version,
+    # which are commands too). Short forms (-h, -v) are pulled in from any
+    # command option's `short:` attribute.
+    pre_opts: list[str] = list(s.commands)
+    for cmd_name in s.commands:
+        opt = next(o for o in s.options if o.name == cmd_name)
+        if opt.short:
+            pre_opts.append(opt.short)
+    pre_opts = sorted(set(pre_opts))
     out.append("        *)")
     out.append(f'            opts="{" ".join(pre_opts)}";;')
     out.append("    esac")

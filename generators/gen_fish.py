@@ -106,14 +106,10 @@ def main() -> None:
     out.append("# Pre-command suggestions (no command flag on the line yet)")
     out.append("# ---------------------------------------------------------------------------")
 
-    # Help and version (not in command_options at all). Cross-cutting
-    # options like --log / --quiet are surfaced once a command is on the
-    # line, not before — they're not commands.
-    for n in ["--help", "--version"]:
-        out.append(complete_line(s, by_name[n], "__vsearch_no_command"))
-
-    # Each command flag
-    out.append("")
+    # Each command flag (including --help / --version, which are commands
+    # in their own right). Cross-cutting options like --log / --quiet are
+    # not commands and are surfaced via the per-command sections below
+    # once an action flag is on the line.
     out.append("# Command (action) flags")
     for name in s.commands:
         out.append(complete_line(s, by_name[name], "__vsearch_no_command"))
