@@ -9,46 +9,84 @@ adding or changing an option is a one-place change.
 ```
 spec/vsearch.yaml          Canonical option spec (source of truth)
 generators/                Python generators (one per shell)
-completions/               Generated completion scripts
+  spec.py                  Spec loader / intermediate model
+  gen_bash.py              -> completions/vsearch.bash
+  gen_zsh.py               -> completions/_vsearch
+  gen_fish.py              -> completions/vsearch.fish
+completions/               Generated completion scripts (checked in)
 Makefile                   `make` regenerates everything
 ```
 
-## Spec
+## Installing
 
-`spec/vsearch.yaml` is the single source of truth. It contains:
+### bash
 
-- **`enums`** — reusable value lists (`mask_method`, `strand`)
-- **`file_types`** — extension filters for input filename arguments
-  (`fasta`, `fastq`, `fastx`, `fasta_or_udb`, `sff`, `udb`); compressed
-  forms (`.gz`, `.bz2`) are included where the underlying format supports
-  them
-- **`commands`** — the 46 action flags that select what vsearch does
-  (e.g. `--cluster_fast`, `--usearch_global`, `--sintax`)
-- **`options`** — every option declared once, with its argument type
-  (`flag`, `int`, `real`, `string`, `file`, `outfile`, `enum`,
-  `int_list`, `real_list`); options marked `hidden: true` are accepted
-  by vsearch but should not be suggested by completion
-- **`command_options`** — exhaustive mapping of each command to the
-  options vsearch accepts alongside it, derived from the C++ parser
-  source
+```sh
+# Per-user:
+cp completions/vsearch.bash ~/.local/share/bash-completion/completions/vsearch
+# or:
+echo 'source /path/to/completions/vsearch.bash' >> ~/.bashrc
 
-Completion is context-aware: once a command flag is on the line, only
-the options valid for that command are suggested.
+# System-wide:
+sudo cp completions/vsearch.bash /etc/bash_completion.d/
+```
+
+The script uses `_filedir` from the `bash-completion` package when
+available and falls back to a `compgen`-based implementation otherwise.
+
+### zsh
+
+```sh
+# Per-user (typical):
+mkdir -p ~/.zsh/completions
+cp completions/_vsearch ~/.zsh/completions/_vsearch
+# Add to ~/.zshrc, before `compinit`:
+#   fpath=(~/.zsh/completions $fpath)
+
+# System-wide:
+sudo cp completions/_vsearch /usr/local/share/zsh/site-functions/_vsearch
+```
+
+### fish
+
+```sh
+# Per-user:
+cp completions/vsearch.fish ~/.config/fish/completions/vsearch.fish
+
+# System-wide:
+sudo cp completions/vsearch.fish /usr/share/fish/vendor_completions.d/
+```
+
+## What you get
+
+- All 46 action commands suggested as top-level options
+- Context-aware option suggestions: once a command is on the line,
+  only the options that command accepts are offered (per the C++
+  parser's `valid_options` table)
+- Enum values completed where applicable (`--qmask`, `--dbmask`,
+  `--strand`)
+- Filename arguments filtered by extension where applicable
+  (FASTA/FASTQ inputs, including `.gz`/`.bz2`; UDB; SFF)
+- Hidden / deprecated options (e.g. `--fulldp`, `--pattern`,
+  `--band`, ...) are accepted by the parser but never suggested
+
+## Regenerating
+
+```sh
+make           # rebuild all three
+make bash      # rebuild just bash
+make check     # syntax-check each generated script
+make clean
+```
+
+Requires Python 3 with `PyYAML`.
 
 ## Status
-
-Work in progress.
 
 - [x] Spec drafted from `vsearch --help`
 - [x] Undocumented options added from the C++ `long_options` table
 - [x] `command_options` mapping populated from the C++ `valid_options`
       table (46 commands, 1700 entries)
-- [ ] bash generator
-- [ ] zsh generator
-- [ ] fish generator
-
-## Regenerating
-
-```sh
-make
-```
+- [x] bash generator
+- [x] zsh generator
+- [x] fish generator
