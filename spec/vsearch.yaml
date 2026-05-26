@@ -8,7 +8,8 @@
 #   - "Command" options (the action selector) are listed under `commands:` and
 #     also appear in `options:` with `command: true`.
 #   - For input FILENAME options, set `arg.ftype` to a key in `file_types:` so
-#     completion can filter by extension.
+#     completion can filter by extension. Omit `ftype` to accept any file
+#     (e.g. plain-text inputs like label lists).
 #   - For output FILENAME options, do NOT set `arg.ftype` (no filter — user
 #     picks any path).
 #   - `command_options:` maps each command to the list of additional options
@@ -43,9 +44,6 @@ file_types:
     extensions: [sff]
   udb:
     extensions: [udb]
-  text:
-    # plain-text input files (e.g. lists of labels, one per line)
-    extensions: [txt, tsv, csv, list, lst]
 
 # ---------------------------------------------------------------------------
 # List of command (action) options. Order is the order shown in --help.
@@ -923,7 +921,7 @@ options:
     arg: { type: string }
     desc: "label to match (fastx_getseq)"
   - name: --labels
-    arg: { type: file, ftype: text }
+    arg: { type: file }
     desc: "file with one label per line (fastx_getseqs)"
   - name: --label_field
     arg: { type: string }
@@ -932,7 +930,7 @@ options:
     arg: { type: string }
     desc: "single word to match in label (fastx_getseqs)"
   - name: --label_words
-    arg: { type: file, ftype: text }
+    arg: { type: file }
     desc: "file with one word per line to match in labels (fastx_getseqs)"
   - name: --label_substr_match
     arg: { type: flag }
