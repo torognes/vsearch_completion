@@ -138,16 +138,18 @@ def main() -> None:
     out.append("")
 
     # ---- Option name suggestions ----
+    # Reached when $prev didn't trigger value completion. We suggest options
+    # regardless of whether $cur is empty or already starts with "-", so that
+    # bare <Tab> shows the available choices (matching zsh / fish behaviour).
     out.append("    # ---- Suggest option names ----")
-    out.append('    if [[ "$cur" == -* ]]; then')
-    out.append('        case "$cmd" in')
+    out.append('    case "$cmd" in')
 
     for command in s.commands:
         visible = [o.name for o in s.options_for_command(command)]
         # Include the command itself in the list (so re-typing the command flag still completes).
         visible_set = sorted(set(visible))
-        out.append(f"            {command})")
-        out.append(f'                opts="{" ".join(visible_set)}";;')
+        out.append(f"        {command})")
+        out.append(f'            opts="{" ".join(visible_set)}";;')
 
     # No command yet: show commands + --help / --version only.
     # Cross-cutting options like --log / --quiet are not "commands" and
@@ -157,11 +159,10 @@ def main() -> None:
         s.commands
         + ["--help", "--version", "-h", "-v"]
     ))
-    out.append("            *)")
-    out.append(f'                opts="{" ".join(pre_opts)}";;')
-    out.append("        esac")
-    out.append('        COMPREPLY=( $(compgen -W "$opts" -- "$cur") )')
-    out.append("    fi")
+    out.append("        *)")
+    out.append(f'            opts="{" ".join(pre_opts)}";;')
+    out.append("    esac")
+    out.append('    COMPREPLY=( $(compgen -W "$opts" -- "$cur") )')
     out.append("}")
     out.append(FOOTER)
 
