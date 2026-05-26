@@ -36,16 +36,68 @@ available and falls back to a `compgen`-based implementation otherwise.
 
 ### zsh
 
-```sh
-# Per-user (typical):
-mkdir -p ~/.zsh/completions
-cp completions/_vsearch ~/.zsh/completions/_vsearch
-# Add to ~/.zshrc, before `compinit`:
-#   fpath=(~/.zsh/completions $fpath)
+zsh discovers completion functions by name: a file called `_vsearch`
+placed in any directory listed in zsh's `$fpath` array is picked up
+automatically by `compinit`.
 
-# System-wide:
+**Option A — per-user, in your home directory** (recommended):
+
+1. Copy the file into a directory you control:
+   ```sh
+   mkdir -p ~/.zsh/completions
+   cp completions/_vsearch ~/.zsh/completions/_vsearch
+   ```
+
+2. Add the following to `~/.zshrc`. **The `fpath=` line must come
+   before `compinit`** — `compinit` scans `$fpath` at the moment it
+   runs, not later:
+   ```zsh
+   fpath=(~/.zsh/completions $fpath)
+   autoload -U compinit
+   compinit
+   ```
+   - `fpath=(~/.zsh/completions $fpath)` prepends your directory to
+     the existing search path (no leading `$` on the left-hand side
+     — that's variable assignment, not expansion).
+   - `autoload -U compinit` makes the `compinit` function available
+     without executing it. `-U` suppresses alias expansion inside it,
+     which is the convention for completion-system functions.
+   - `compinit` walks `$fpath`, picks up every file starting with
+     `_`, registers it as a completion, and caches the result in
+     `~/.zcompdump` for fast subsequent startups.
+
+3. Reload zsh:
+   ```sh
+   exec zsh
+   ```
+   `vsearch <TAB>` should now complete.
+
+**Option B — system-wide:**
+
+```sh
 sudo cp completions/_vsearch /usr/local/share/zsh/site-functions/_vsearch
 ```
+
+That directory is already in zsh's default `$fpath` on most systems, so
+no `~/.zshrc` change is needed — just start a new shell.
+
+**Troubleshooting:**
+
+- *Completion doesn't appear after install.* The `~/.zcompdump` cache
+  may be stale. Delete it and reload:
+  ```sh
+  rm -f ~/.zcompdump*
+  exec zsh
+  ```
+- *Verify zsh found the file:*
+  ```sh
+  echo $fpath | tr ' ' '\n' | grep -F "$HOME/.zsh/completions"
+  which _vsearch     # should report "_vsearch: function autoloaded from ..."
+  ```
+- *`compinit` warns about "insecure directories".* Either fix the
+  permissions zsh complained about, or, for a quick start, run
+  `compinit -u` (skips the security check) — but the safer fix is to
+  `chmod 755` and `chown` your completion dir to your user.
 
 ### fish
 
