@@ -120,12 +120,23 @@ commands:
 # ---------------------------------------------------------------------------
 # Options
 # ---------------------------------------------------------------------------
+# Per-option fields:
+#   name       (required) long option name, including leading "--"
+#   short      (optional) short option name, including leading "-"
+#   arg        (required) argument descriptor; see arg.type values below
+#   command    (optional) true if this option selects an action; must also
+#              be listed in `commands:` above
+#   hidden     (optional) true if vsearch accepts this option but completion
+#              should NOT suggest it (deprecated / ignored / experimental)
+#   desc       (required) short human-readable description
+#
 # arg.type values:
 #   flag       no argument (boolean switch)
 #   int        integer
 #   real       floating-point number
 #   string     opaque string value
-#   file       input filename (set ftype: <file_type_key> to filter)
+#   file       input filename (set ftype: <file_type_key> to filter,
+#              or omit ftype to accept any file)
 #   outfile    output filename (no extension filter)
 #   enum       value from enums.<values key>
 #   int_list   comma-separated integers (e.g. "50,1000,50")
@@ -992,14 +1003,21 @@ options:
 # ---------------------------------------------------------------------------
 # command_options
 # ---------------------------------------------------------------------------
-# Maps each command (action) flag to the list of additional options that are
-# valid alongside it. Populated from the C++ argument-parsing source.
+# Maps each command (action) flag to the COMPLETE list of options that are
+# valid alongside it. Derived from the valid_options table in the C++
+# argument-parsing source.
 #
-# When a command is on the line, completion suggests:
-#   - the global "general" options (always valid), AND
-#   - the additional options listed here for that command.
-#
-# Empty for now — to be filled in once the C++ snippet is provided.
+# Notes:
+#   - The list is exhaustive, not additive: no "general" options are
+#     implicitly valid. Every option vsearch accepts together with a given
+#     command is listed explicitly. (Different commands accept different
+#     subsets of the general options — e.g. --udbinfo accepts only --log,
+#     --quiet and --threads.)
+#   - The command itself is not repeated in its own list.
+#   - Hidden options (`hidden: true` in `options:`) appear here when the
+#     parser accepts them; generators must filter them out when emitting
+#     completion suggestions, but should still recognise them as valid
+#     for the purposes of "is this option allowed here?" checks.
 # ---------------------------------------------------------------------------
 command_options:
   --allpairs_global:
